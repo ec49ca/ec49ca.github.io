@@ -15,26 +15,31 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
             min-height: 100vh;
+            padding: 20px;
         }
         
         .container {
             max-width: 800px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 30px;
             background: white;
-            margin-top: 50px;
-            margin-bottom: 50px;
+            margin-top: 20px;
+            margin-bottom: 20px;
             border-radius: 15px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 2px solid #d0d0d0;
         }
         
         .header {
             text-align: center;
-            padding: 40px 0;
-            border-bottom: 2px solid #f0f0f0;
+            padding: 40px 30px;
+            border: 2px solid #8B1538;
+            border-radius: 12px;
             margin-bottom: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            box-shadow: 0 4px 8px rgba(139, 21, 56, 0.1);
         }
         
         .header h1 {
@@ -56,27 +61,78 @@
         
         .section {
             margin-bottom: 30px;
+            padding: 25px;
+            border: 2px solid #8B1538;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+            box-shadow: 0 4px 8px rgba(139, 21, 56, 0.1);
         }
         
         .section h2 {
-            color: #34495e;
-            font-size: 1.5em;
-            margin-bottom: 15px;
-            border-left: 4px solid #667eea;
-            padding-left: 15px;
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            border-left: 5px solid #8B1538;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .about {
+            background: linear-gradient(135deg, #fff8f8 0%, #ffffff 100%);
+            border: 2px solid #8B1538;
         }
         
         .about p {
             font-size: 1.1em;
             margin-bottom: 15px;
             text-align: justify;
+            line-height: 1.7;
         }
         
         .education, .experience {
-            background: #f8f9fa;
+            background: #ffffff;
             padding: 20px;
             border-radius: 8px;
             margin-bottom: 20px;
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .education:hover, .experience:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        
+        .education-section {
+            background: linear-gradient(135deg, #fff7f7 0%, #ffffff 100%);
+        }
+        
+        .technical-skills {
+            background: linear-gradient(135deg, #fff6f6 0%, #ffffff 100%);
+        }
+        
+        .professional-experience {
+            background: linear-gradient(135deg, #fff4f4 0%, #ffffff 100%);
+        }
+        
+        .research-projects {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+        }
+        
+        .research-projects .education {
+            background: #ffffff;
+            border: 1px solid #e0a0a0;
+            border-left: 4px solid #8B1538;
+        }
+        
+        .leadership-activities {
+            background: linear-gradient(135deg, #fff3f3 0%, #ffffff 100%);
         }
         
         .education h3, .experience h3 {
@@ -86,7 +142,7 @@
         
         .education .institution, .experience .company {
             font-weight: bold;
-            color: #667eea;
+            color: #8B1538;
         }
         
         .education .degree, .experience .role {
@@ -103,7 +159,7 @@
         
         .contact a {
             display: inline-block;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #8B1538 0%, #B91C3C 100%);
             color: white;
             text-decoration: none;
             padding: 15px 30px;
@@ -123,6 +179,36 @@
         }
         
         .contact .email:hover {
+            background: #2980b9;
+        }
+        
+        .contact-header {
+            margin-top: 20px;
+        }
+        
+        .contact-header a {
+            display: inline-block;
+            background: linear-gradient(135deg, #8B1538 0%, #B91C3C 100%);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9em;
+            transition: transform 0.3s ease;
+            margin: 5px;
+        }
+        
+        .contact-header a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .contact-header .email {
+            background: #3498db;
+        }
+        
+        .contact-header .email:hover {
             background: #2980b9;
         }
         
@@ -147,53 +233,125 @@
     <div class="container">
         <div class="header">
             <h1>Ean Chen</h1>
-            <div class="subtitle">Analytics & AI Product Engineer</div>
+            <div class="subtitle">AI Product Engineer • Data Scientist • Research Analyst</div>
+            <div class="contact-header">
+                <a href="mailto:ec49ca@gmail.com" class="email">📧 Contact Me</a>
+                <a href="Chen Ean Resume 092325.pdf" target="_blank">📄 Download Resume</a>
+                <a href="https://www.linkedin.com/in/ean-chen" target="_blank" style="background: #0077b5;">💼 LinkedIn</a>
+            </div>
         </div>
         
         <div class="content">
             <div class="section about">
                 <h2>About Me</h2>
-                <p>I'm a Master's student in Analytics at Santa Clara University with a strong foundation in accounting and analytics from Boston College. Currently serving as a Founding Product Engineer at samvid.ai, I'm passionate about developing intelligent AI solutions for supply chain optimization.</p>
-                <p>My journey combines analytical rigor with innovative product development, focusing on how AI can transform complex business processes and drive meaningful impact in the supply chain industry.</p>
+                <p>I'm a Master's student in Business Analytics & Data Science at Santa Clara University with a strong foundation in accounting and analytics from Boston College. Currently serving as a Founding Product Engineer at samvid.ai, I'm passionate about developing intelligent AI solutions for supply chain optimization.</p>
+                <p>My journey combines analytical rigor with innovative product development, focusing on how AI can transform complex business processes and drive meaningful impact across industries. With experience in full-stack development, research, and consulting, I bring a comprehensive approach to solving complex technical challenges.</p>
             </div>
             
-            <div class="section">
+            <div class="section education-section">
                 <h2>Education</h2>
                 <div class="education">
-                    <h3>Master's in Analytics</h3>
-                    <div class="institution">Santa Clara University</div>
-                    <div class="degree">Pursuing advanced analytics and data science methodologies</div>
+                    <h3>Master's in Business Analytics & Data Science</h3>
+                    <div class="institution">Santa Clara University, Leavey School of Business</div>
+                    <div class="degree">GPA: 3.95/4.00 • Dean's List • Graduating December 2025</div>
                 </div>
                 <div class="education">
-                    <h3>Bachelor's in Accounting & Analytics</h3>
-                    <div class="institution">Boston College</div>
-                    <div class="degree">Combined foundation in financial analysis and data-driven insights</div>
+                    <h3>Bachelor's in Accounting & Business Analytics</h3>
+                    <div class="institution">Boston College, Carroll School of Management</div>
+                    <div class="degree">GPA: 3.54/4.00 • LMU GPA: 3.80/4.00 (Dean's List) • Graduated May 2024</div>
                 </div>
             </div>
             
-            <div class="section">
+            <div class="section technical-skills">
+                <h2>Technical Skills</h2>
+                <p><strong>Coding Skills:</strong> Python, R, SQL, AWS Cloud, SPSS, NextJS (React), HTML, CSS, PHP, Ruby, MongoDB, MST<br>
+                <strong>Technical Skills:</strong> PowerPoint, Microsoft Excel, Teams, Google Sheets, Mandarin Chinese (Fluent)<br>
+                <strong>AI/ML:</strong> LangChain, Pinecone, Hugging Face, OCR, Machine Learning, Scikit-learn<br>
+                <strong>Cloud & DevOps:</strong> AWS Cloud, DigitalOcean, MongoDB, Vector Databases</p>
+            </div>
+            
+            <div class="section professional-experience">
                 <h2>Professional Experience</h2>
                 <div class="experience">
                     <h3>Founding Product Engineer</h3>
                     <div class="company">samvid.ai</div>
-                    <div class="role">Developing intelligence for AI to work within the supply chain</div>
-                    <p>Leading product development initiatives that leverage AI to solve complex supply chain challenges, combining technical expertise with business acumen to create impactful solutions.</p>
+                    <div class="role">February 2025 - Present</div>
+                    <p>• Built MCP server architecture and hosted multiple agents including autogenerated tooling agent<br>
+                    • Developed end-to-end AI features from Python/MongoDB backend to NextJS/React frontend, deployed on AWS Cloud<br>
+                    • Created document upload/selection and chatbot features for supply chain management<br>
+                    • Architected scalable AI Agent Tools from proof-of-concept to production</p>
+                </div>
+                
+                <div class="experience">
+                    <h3>Master's Student Advisor & Data Engineer Intern</h3>
+                    <div class="company">DigitalOcean</div>
+                    <div class="role">January 2025 - Present</div>
+                    <p><strong>Master's Student Advisor (June 2025 - Present):</strong><br>
+                    • Extended practicum project as advisor for new hires, transitioning code and providing strategic input<br>
+                    • Explored GenAI platform integration with agentic approaches to solve billing issues<br>
+                    • Advised on Multi-agent backend development for DigitalOcean's cloud platform hosting agent APIs<br><br>
+                    <strong>Data Engineer Intern (Jan 2025 - June 2025):</strong><br>
+                    • Delivered full-stack solution from concept to deployment through SCU practicum program<br>
+                    • Designed and implemented automated web-interface that analyzes competitor bill images and returns DigitalOcean's competitive pricing<br>
+                    • Built complete feature serving the same functionality with competitive advantage</p>
+                </div>
+                
+                <div class="experience">
+                    <h3>Business Research Analyst</h3>
+                    <div class="company">Santa Clara University, Leavey School of Business</div>
+                    <div class="role">November 2024 - February 2025</div>
+                    <p>• Assisted Professor Wilson Lin in research for academic publications<br>
+                    • Main research: Exploring relationships between explicit & implicit age and how collectivist/individualist cultures impact individual health<br>
+                    • Utilized R, SQL, and Python to collect datapoints and run analytics on research datasets</p>
+                </div>
+                
+                <div class="experience">
+                    <h3>Consultant Process Risk Intern</h3>
+                    <div class="company">RSM US LLP</div>
+                    <div class="role">June 2023 - August 2023</div>
+                    <p>• Coordinated with Executive Vice President and CFOs of IPO Quantum Computing company in Bay Area<br>
+                    • Implemented SOX Compliance 404A through daily walkthroughs and presentations<br>
+                    • Developed Excel tools for 3 multibillion-dollar companies' financial SOX compliance (404A and 404B standards)<br>
+                    • Oriented physical Excel data and source materials to meet compliance requirements</p>
                 </div>
             </div>
             
-            <div class="section">
-                <h2>Skills & Expertise</h2>
-                <p>• <strong>Analytics:</strong> Statistical analysis, data visualization, predictive modeling<br>
-                • <strong>AI/ML:</strong> Machine learning, supply chain intelligence, product development<br>
-                • <strong>Business:</strong> Financial analysis, accounting principles, strategic planning<br>
-                • <strong>Technical:</strong> Data engineering, product design, cross-functional collaboration</p>
+            <div class="section research-projects">
+                <h2>Research Projects & Technical Experience</h2>
+                <div class="education">
+                    <h3>Context-Aware AI Retrieval-Augmented Generation (RAG)</h3>
+                    <div class="institution"><a href="https://github.com/ec49ca/BasicRagEx" target="_blank" style="color: #8B1538;">GitHub: BasicRagEx</a></div>
+                    <div class="degree">Tools: Python, Hugging Faces, Pinecone, LangChain, Machine Learning</div>
+                    <p>Developed RAG workflow using LangChain and Pinecone for contextual document retrieval. Processed unstructured text data into vector embeddings using Hugging Face transformers for efficient query-based search.</p>
+                </div>
+                
+                <div class="education">
+                    <h3>LLM Image Processor for Bills</h3>
+                    <div class="institution"><a href="https://github.com/ec49ca/LLMImageProcessor" target="_blank" style="color: #8B1538;">GitHub: LLMImageProcessor</a></div>
+                    <div class="degree">Tools: Python, OCR, RAG, Pinecone, LangChain, OS library</div>
+                    <p>Integrated OCR tools to convert PDF images of bills to raw text for storage and future queries. Set up complete pathways to source billing images and prepare LLM-ready prompts for bill comparison using RAG.</p>
+                </div>
+                
+                <div class="education">
+                    <h3>Airline Plane ML Prediction Models</h3>
+                    <div class="institution"><a href="https://github.com/ec49ca/PlaneCancellationProject" target="_blank" style="color: #8B1538;">GitHub: PlaneCancellationProject</a></div>
+                    <div class="degree">Tools: Python, Pandas, Scikit-learn, Machine Learning</div>
+                    <p>Sourced public airline database to create research hypothesis on factors impacting flight cancellations. Utilized multiple ML models for flight cancellation predictions with performance tuning and optimization.</p>
+                </div>
             </div>
-        </div>
-        
-        <div class="contact">
-            <a href="mailto:ec49ca@gmail.com" class="email">📧 Contact Me</a>
-            <a href="Chen Ean Resume 092325.pdf" target="_blank">📄 Download Resume</a>
+            
+            <div class="section leadership-activities">
+                <h2>Leadership & Activities</h2>
+                <div class="education">
+                    <h3>Boston College Taiwanese Cultural Organization (TCO)</h3>
+                    <div class="institution">Vice President (2023-2024) • Culture Chair (2022-2023)</div>
+                    <div class="degree">6 hours per week commitment</div>
+                    <p>Developed core team of 12 members to produce 36 budgets and events for the Boston College community, fostering cultural awareness and community engagement.</p>
+                </div>
+            </div>
+            
         </div>
     </div>
 </body>
 </html>
+
