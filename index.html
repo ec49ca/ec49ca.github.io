@@ -3,355 +3,825 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ean Chen - Analytics & AI Product Engineer</title>
+    <title>Ean Chen — Analytics & Product Engineering</title>
+    <meta name="description" content="Data and analytics professional with experience across business analytics, data engineering, and AI-enabled product development.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
+        :root {
+            --bg: #f7f4f1;
+            --band: #f3f0eb;
+            --ink: #1c1917;
+            --muted: #6f675f;
+            --brown: #5c4636;
+            --brown-deep: #4a382b;
+            --line: #e4ddd4;
+            --card: #fffcfa;
+            --chip: #f3eee8;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Source Sans 3", "Segoe UI", sans-serif;
+            font-size: 17px;
+            line-height: 1.55;
+        }
+
+        a { color: inherit; }
+
+        .wrap {
+            width: min(1240px, calc(100% - 80px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--bg);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 26px 0 8px;
+        }
+
+        .brand {
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 560;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            list-style: none;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
-            min-height: 100vh;
-            padding: 20px;
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3d3935;
+            font-size: 0.98rem;
+            padding-bottom: 4px;
+            border-bottom: 1.5px solid transparent;
         }
-        
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 30px;
-            background: white;
-            margin-top: 20px;
-            margin-bottom: 20px;
-            border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            border: 2px solid #d0d0d0;
+
+        .nav-links a[aria-current="page"] {
+            border-bottom-color: var(--ink);
         }
-        
-        .header {
-            text-align: center;
-            padding: 40px 30px;
-            border: 2px solid #8B1538;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-            box-shadow: 0 4px 8px rgba(139, 21, 56, 0.1);
+
+        .nav-links a:hover { color: var(--brown); }
+
+        .ext {
+            position: relative;
         }
-        
-        .header h1 {
-            font-size: 2.5em;
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-weight: 300;
+
+        .ext svg {
+            position: absolute;
+            left: calc(100% + 4px);
+            top: 0.18em;
+            width: 12px;
+            height: 12px;
         }
-        
-        .header .subtitle {
-            font-size: 1.2em;
-            color: #7f8c8d;
-            font-weight: 300;
+
+        .hero {
+            display: flex;
+            justify-content: center;
+            padding: 28px 0 56px;
         }
-        
-        .content {
-            padding: 20px 0;
+
+        .hero-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(20px, 3vw, 44px);
+            width: 86%;
+            max-width: 100%;
         }
-        
-        .section {
-            margin-bottom: 30px;
-            padding: 25px;
-            border: 2px solid #8B1538;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
-            box-shadow: 0 4px 8px rgba(139, 21, 56, 0.1);
+
+        .photo-slot {
+            display: flex;
+            flex: 0 0 auto;
+            min-width: 0;
         }
-        
-        .section h2 {
-            color: #2c3e50;
-            font-size: 1.6em;
-            margin-bottom: 20px;
-            border-left: 5px solid #8B1538;
-            padding: 10px 15px;
-            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-            border-radius: 5px;
+
+        .portrait {
+            width: clamp(260px, 32vw, 400px);
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: center bottom;
+            border-radius: 18px;
+            background: #e7e1da;
+        }
+
+        .intro {
+            min-width: 0;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            font-size: 0.75rem;
             font-weight: 600;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            color: #8a8178;
         }
-        
-        .about {
-            background: linear-gradient(135deg, #fff8f8 0%, #ffffff 100%);
-            border: 2px solid #8B1538;
+
+        h1 {
+            margin: 0;
+            font-family: "Newsreader", Georgia, serif;
+            font-weight: 560;
+            font-size: clamp(2.7rem, 4vw, 3.5rem);
+            line-height: 1;
+            letter-spacing: -0.03em;
         }
-        
-        .about p {
-            font-size: 1.1em;
-            margin-bottom: 15px;
-            text-align: justify;
-            line-height: 1.7;
-        }
-        
-        .education, .experience {
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #d0d0d0;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        
-        .education:hover, .experience:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-        }
-        
-        .education-section {
-            background: linear-gradient(135deg, #fff7f7 0%, #ffffff 100%);
-        }
-        
-        .technical-skills {
-            background: linear-gradient(135deg, #fff6f6 0%, #ffffff 100%);
-        }
-        
-        .professional-experience {
-            background: linear-gradient(135deg, #fff4f4 0%, #ffffff 100%);
-        }
-        
-        .research-projects {
-            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
-        }
-        
-        .research-projects .education {
-            background: #ffffff;
-            border: 1px solid #e0a0a0;
-            border-left: 4px solid #8B1538;
-        }
-        
-        .leadership-activities {
-            background: linear-gradient(135deg, #fff3f3 0%, #ffffff 100%);
-        }
-        
-        .education h3, .experience h3 {
-            color: #2c3e50;
-            margin-bottom: 8px;
-        }
-        
-        .education .institution, .experience .company {
-            font-weight: bold;
-            color: #8B1538;
-        }
-        
-        .education .degree, .experience .role {
+
+        .tagline {
+            margin: 12px 0 0;
+            font-family: "Newsreader", Georgia, serif;
             font-style: italic;
-            color: #7f8c8d;
-        }
-        
-        .contact {
-            text-align: center;
-            padding: 30px 0;
-            border-top: 2px solid #f0f0f0;
-            margin-top: 40px;
-        }
-        
-        .contact a {
-            display: inline-block;
-            background: linear-gradient(135deg, #8B1538 0%, #B91C3C 100%);
-            color: white;
-            text-decoration: none;
-            padding: 15px 30px;
-            border-radius: 25px;
             font-weight: 500;
-            transition: transform 0.3s ease;
-            margin: 10px;
+            font-size: 1.65rem;
+            line-height: 1.2;
+            color: var(--brown);
         }
-        
-        .contact a:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+        .summary {
+            margin: 18px 0 0;
+            color: #3a3532;
+            line-height: 1.5;
         }
-        
-        .contact .email {
-            background: #3498db;
+
+        .edu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 0.95rem;
         }
-        
-        .contact .email:hover {
-            background: #2980b9;
+
+        .edu p { margin: 0; }
+
+        .role-note {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
         }
-        
-        .contact-header {
-            margin-top: 20px;
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-top: 26px;
         }
-        
-        .contact-header a {
-            display: inline-block;
-            background: linear-gradient(135deg, #8B1538 0%, #B91C3C 100%);
-            color: white;
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             text-decoration: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: 500;
-            font-size: 0.9em;
-            transition: transform 0.3s ease;
-            margin: 5px;
+            border-radius: 999px;
+            padding: 11px 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
         }
-        
-        .contact-header a:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+        .btn-fill {
+            background: var(--brown);
+            color: #fff;
         }
-        
-        .contact-header .email {
-            background: #3498db;
+
+        .btn-fill:hover { background: var(--brown-deep); }
+
+        .btn-line {
+            background: #fff;
+            color: var(--ink);
+            border-color: #ddd6ce;
         }
-        
-        .contact-header .email:hover {
-            background: #2980b9;
+
+        .btn-line:hover { border-color: #b7aea4; }
+
+        .btn.is-on { outline: 2px solid var(--brown); outline-offset: 3px; }
+
+        [hidden] { display: none !important; }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid #ddd6ce;
+            background: #fff;
+            color: #2c2825;
+            text-decoration: none;
         }
-        
-        @media (max-width: 600px) {
-            .container {
-                margin: 20px;
-                padding: 15px;
+
+        .icon-btn:hover { border-color: #b7aea4; color: var(--brown); }
+
+        .socials {
+            display: flex;
+            gap: 8px;
+            margin-left: 6px;
+        }
+
+        .band {
+            background: var(--band);
+            border-top: 1px solid var(--line);
+            padding: 42px 0 72px;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .section-title {
+            margin: 0 0 16px;
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 560;
+            letter-spacing: -0.02em;
+        }
+
+        .aside-head {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            margin-bottom: 14px;
+        }
+
+        .aside-head .section-title { margin: 0; }
+
+        .text-link {
+            color: var(--brown);
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+
+        .text-link:hover { text-decoration: underline; }
+
+        .jobs, .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+        }
+
+        .job-head, .role-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: baseline;
+        }
+
+        .job h3, .project h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+        }
+
+        .role {
+            margin: 2px 0 0;
+            color: var(--brown);
+            font-weight: 600;
+        }
+
+        .when {
+            margin: 0;
+            text-align: right;
+            color: var(--muted);
+            font-size: 0.92rem;
+            white-space: nowrap;
+        }
+
+        .role-block { margin-top: 14px; }
+
+        .role-block .role { margin: 0; }
+
+        .card ul {
+            margin: 12px 0 0;
+            padding-left: 1.15rem;
+        }
+
+        .card li { margin: 6px 0; color: #3a3531; }
+
+        .card li::marker { color: #b7a89a; }
+
+        .project p {
+            margin: 8px 0 0;
+            color: #3f3a36;
+            font-size: 0.96rem;
+        }
+
+        .project .dated {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .chips li {
+            margin: 0;
+            background: var(--chip);
+            color: #5c534c;
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .project-link {
+            display: inline-flex;
+            margin-top: 10px;
+            color: var(--brown);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .project-link:hover { text-decoration: underline; }
+
+        .all {
+            margin-top: 48px;
+            scroll-margin-top: 84px;
+        }
+
+        #top { scroll-margin-top: 12px; }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .aside { position: sticky; top: 20px; }
+
+        #product-work, #analytics-work { scroll-margin-top: 16px; }
+
+        @media (max-width: 1120px) {
+            .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+            .nav-links { flex-wrap: wrap; gap: 14px 18px; }
+            .wrap { width: min(1240px, calc(100% - 40px)); }
+            .hero { padding-top: 22px; }
+            .hero-inner {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
             }
-            
-            .header h1 {
-                font-size: 2em;
-            }
-            
-            .contact a {
-                display: block;
-                margin: 10px 0;
-            }
+            .photo-slot { max-width: 100%; }
+            .portrait { width: min(100%, 300px); height: auto; }
+            .intro { padding-block: 0; }
+            .tagline { font-size: 1.45rem; }
+            .split, .project-grid { grid-template-columns: 1fr; }
+            .aside { position: static; }
+            .job-head, .role-line { flex-direction: column; gap: 2px; }
+            .when { text-align: left; white-space: normal; }
+            .socials { margin-left: 0; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Ean Chen</h1>
-            <div class="subtitle">AI Product Engineer • Data Scientist • Research Analyst</div>
-            <div class="contact-header">
-                <a href="mailto:ec49ca@gmail.com" class="email">📧 Contact Me</a>
-                <a href="Chen Ean Resume 092325.pdf" target="_blank">📄 Download Resume</a>
-                <a href="https://www.linkedin.com/in/ean-chen" target="_blank" style="background: #0077b5;">💼 LinkedIn</a>
-            </div>
+    <header class="site-header">
+        <div class="wrap">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="#top" data-filter="all">Ean Chen</a>
+            <ul class="nav-links">
+                <li><a href="#top" data-filter="all" aria-current="page">Home</a></li>
+                <li><a href="#top" data-filter="analytics">Analytics</a></li>
+                <li><a href="#top" data-filter="product">Product Engineering</a></li>
+                <li>
+                    <a class="ext" href="Chen%20Ean%20Resume%201027A.pdf" target="_blank" rel="noopener">
+                        Resume
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
         </div>
-        
-        <div class="content">
-            <div class="section about">
-                <h2>About Me</h2>
-                <p>I'm a Master's student in Business Analytics & Data Science at Santa Clara University with a strong foundation in accounting and analytics from Boston College. Currently serving as a Founding Product Engineer at samvid.ai, I'm passionate about developing intelligent AI solutions for supply chain optimization.</p>
-                <p>My journey combines analytical rigor with innovative product development, focusing on how AI can transform complex business processes and drive meaningful impact across industries. With experience in full-stack development, research, and consulting, I bring a comprehensive approach to solving complex technical challenges.</p>
+    </header>
+
+    <div class="wrap">
+        <section class="hero" id="top">
+            <div class="hero-inner">
+            <div class="photo-slot">
+                <img class="portrait" src="profile_photo.png" alt="Ean Chen standing in front of a stone campus tower">
             </div>
-            
-            <div class="section education-section">
-                <h2>Education</h2>
-                <div class="education">
-                    <h3>Master's in Business Analytics & Data Science</h3>
-                    <div class="institution">Santa Clara University, Leavey School of Business</div>
-                    <div class="degree">GPA: 3.95/4.00 • Dean's List • Graduating December 2025</div>
+            <div class="intro">
+                <p class="eyebrow">Hi, I'm</p>
+                <h1>Ean Chen</h1>
+                <p class="tagline">Analytics &amp; Product Engineering</p>
+                <p class="summary">Data and Analytics professional with experience across business analytics, data engineering, and AI-enabled product development. Skilled in Python, SQL, statistical analysis, and data pipelines, with experience translating business needs into analytical solutions and data-driven products.</p>
+                <div class="edu">
+                    <p>M.S. Business Analytics &amp; Data Science, Santa Clara University</p>
+                    <p>B.S. Accounting &amp; Business Analytics, Boston College</p>
                 </div>
-                <div class="education">
-                    <h3>Bachelor's in Accounting & Business Analytics</h3>
-                    <div class="institution">Boston College, Carroll School of Management</div>
-                    <div class="degree">GPA: 3.54/4.00 • LMU GPA: 3.80/4.00 (Dean's List) • Graduated May 2024</div>
-                </div>
-            </div>
-            
-            <div class="section technical-skills">
-                <h2>Technical Skills</h2>
-                <p><strong>Coding Skills:</strong> Python, R, SQL, AWS Cloud, SPSS, NextJS (React), HTML, CSS, PHP, Ruby, MongoDB, MST<br>
-                <strong>Technical Skills:</strong> PowerPoint, Microsoft Excel, Teams, Google Sheets, Mandarin Chinese (Fluent)<br>
-                <strong>AI/ML:</strong> LangChain, Pinecone, Hugging Face, OCR, Machine Learning, Scikit-learn<br>
-                <strong>Cloud & DevOps:</strong> AWS Cloud, DigitalOcean, MongoDB, Vector Databases</p>
-            </div>
-            
-            <div class="section professional-experience">
-                <h2>Professional Experience</h2>
-                <div class="experience">
-                    <h3>Founding Product Engineer</h3>
-                    <div class="company">samvid.ai</div>
-                    <div class="role">February 2025 - Present</div>
-                    <p>• Built MCP server architecture and hosted multiple agents including autogenerated tooling agent<br>
-                    • Developed end-to-end AI features from Python/MongoDB backend to NextJS/React frontend, deployed on AWS Cloud<br>
-                    • Created document upload/selection and chatbot features for supply chain management<br>
-                    • Architected scalable AI Agent Tools from proof-of-concept to production</p>
-                </div>
-                
-                <div class="experience">
-                    <h3>Master's Student Advisor & Data Engineer Intern</h3>
-                    <div class="company">DigitalOcean</div>
-                    <div class="role">January 2025 - Present</div>
-                    <p><strong>Master's Student Advisor (June 2025 - Present):</strong><br>
-                    • Extended practicum project as advisor for new hires, transitioning code and providing strategic input<br>
-                    • Explored GenAI platform integration with agentic approaches to solve billing issues<br>
-                    • Advised on Multi-agent backend development for DigitalOcean's cloud platform hosting agent APIs<br><br>
-                    <strong>Data Engineer Intern (Jan 2025 - June 2025):</strong><br>
-                    • Delivered full-stack solution from concept to deployment through SCU practicum program<br>
-                    • Designed and implemented automated web-interface that analyzes competitor bill images and returns DigitalOcean's competitive pricing<br>
-                    • Built complete feature serving the same functionality with competitive advantage</p>
-                </div>
-                
-                <div class="experience">
-                    <h3>Business Research Analyst</h3>
-                    <div class="company">Santa Clara University, Leavey School of Business</div>
-                    <div class="role">November 2024 - February 2025</div>
-                    <p>• Assisted Professor Wilson Lin in research for academic publications<br>
-                    • Main research: Exploring relationships between explicit & implicit age and how collectivist/individualist cultures impact individual health<br>
-                    • Utilized R, SQL, and Python to collect datapoints and run analytics on research datasets</p>
-                </div>
-                
-                <div class="experience">
-                    <h3>Consultant Process Risk Intern</h3>
-                    <div class="company">RSM US LLP</div>
-                    <div class="role">June 2023 - August 2023</div>
-                    <p>• Coordinated with Executive Vice President and CFOs of IPO Quantum Computing company in Bay Area<br>
-                    • Implemented SOX Compliance 404A through daily walkthroughs and presentations<br>
-                    • Developed Excel tools for 3 multibillion-dollar companies' financial SOX compliance (404A and 404B standards)<br>
-                    • Oriented physical Excel data and source materials to meet compliance requirements</p>
+                <div class="actions">
+                    <a class="btn btn-fill" href="#top" data-filter="analytics">View Analytics Work <span aria-hidden="true">→</span></a>
+                    <a class="btn btn-line" href="#top" data-filter="product">View Product Work <span aria-hidden="true">→</span></a>
+                    <div class="socials">
+                        <a class="icon-btn" href="https://github.com/ec49ca" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                        </a>
+                        <a class="icon-btn" href="https://www.linkedin.com/in/ean-chen" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.7 3.3A2.2 2.2 0 1 1 4.7 7.7 2.2 2.2 0 0 1 4.7 3.3zM3 9h3.4v12H3zM9.2 9h3.3v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.3V21H16.7v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9.2z"/></svg>
+                        </a>
+                        <a class="icon-btn" href="mailto:ec49ca@gmail.com" aria-label="Email">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>
+                        </a>
+                    </div>
                 </div>
             </div>
-            
-            <div class="section research-projects">
-                <h2>Research Projects & Technical Experience</h2>
-                <div class="education">
-                    <h3>Context-Aware AI Retrieval-Augmented Generation (RAG)</h3>
-                    <div class="institution"><a href="https://github.com/ec49ca/BasicRagEx" target="_blank" style="color: #8B1538;">GitHub: BasicRagEx</a></div>
-                    <div class="degree">Tools: Python, Hugging Faces, Pinecone, LangChain, Machine Learning</div>
-                    <p>Developed RAG workflow using LangChain and Pinecone for contextual document retrieval. Processed unstructured text data into vector embeddings using Hugging Face transformers for efficient query-based search.</p>
-                </div>
-                
-                <div class="education">
-                    <h3>LLM Image Processor for Bills</h3>
-                    <div class="institution"><a href="https://github.com/ec49ca/LLMImageProcessor" target="_blank" style="color: #8B1538;">GitHub: LLMImageProcessor</a></div>
-                    <div class="degree">Tools: Python, OCR, RAG, Pinecone, LangChain, OS library</div>
-                    <p>Integrated OCR tools to convert PDF images of bills to raw text for storage and future queries. Set up complete pathways to source billing images and prepare LLM-ready prompts for bill comparison using RAG.</p>
-                </div>
-                
-                <div class="education">
-                    <h3>Airline Plane ML Prediction Models</h3>
-                    <div class="institution"><a href="https://github.com/ec49ca/PlaneCancellationProject" target="_blank" style="color: #8B1538;">GitHub: PlaneCancellationProject</a></div>
-                    <div class="degree">Tools: Python, Pandas, Scikit-learn, Machine Learning</div>
-                    <p>Sourced public airline database to create research hypothesis on factors impacting flight cancellations. Utilized multiple ML models for flight cancellation predictions with performance tuning and optimization.</p>
-                </div>
             </div>
-            
-            <div class="section leadership-activities">
-                <h2>Leadership & Activities</h2>
-                <div class="education">
-                    <h3>Boston College Taiwanese Cultural Organization (TCO)</h3>
-                    <div class="institution">Vice President (2023-2024) • Culture Chair (2022-2023)</div>
-                    <div class="degree">6 hours per week commitment</div>
-                    <p>Developed core team of 12 members to produce 36 budgets and events for the Boston College community, fostering cultural awareness and community engagement.</p>
-                </div>
-            </div>
-            
-        </div>
+        </section>
     </div>
+
+    <div class="band">
+        <div class="wrap split">
+            <section aria-labelledby="work-heading">
+                <div class="aside-head">
+                    <h2 class="section-title" id="work-heading" data-label="Featured Experience">Featured Experience</h2>
+                    <a class="text-link" href="#all-experience">View all experience →</a>
+                </div>
+                <div class="jobs">
+                    <article class="card job" id="product-work" data-track="product">
+                        <header class="job-head">
+                            <div>
+                                <h3>Samvid.ai</h3>
+                                <p class="role">Product Engineer (Founding Team)</p>
+                            </div>
+                            <p class="when">Santa Clara, CA<br>Feb 2025 – Present</p>
+                        </header>
+                        <ul>
+                            <li>Developed hybrid Knowledge Graph and data integrations for contract comparisons, relationship analysis, and semantic reasoning across 1,000+ contracts per month</li>
+                            <li>Built end-to-end contract intelligence workflows used by 3 enterprise clients with $100M+ ARR, translating customer requirements into product features and analytical outputs</li>
+                            <li>Created data pipelines to scale contract intelligence, including clause repositories, contract breakdowns, validation workflows, and integration with existing RAG architecture</li>
+                            <li>Built MCP-based agent infrastructure and scalable semantic-layer workflows supporting enterprise contract use cases and “Safe AI” solutions used by thousands of students across 7 colleges</li>
+                        </ul>
+                    </article>
+
+                    <article class="card job" id="analytics-work" data-track="analytics">
+                        <header class="job-head">
+                            <div>
+                                <h3>DigitalOcean</h3>
+                            </div>
+                            <p class="when">Santa Clara, CA</p>
+                        </header>
+                        <div class="role-block">
+                            <div class="role-line">
+                                <p class="role">Technical Project Advisor (Data Analysis)</p>
+                                <p class="when">June 2025 – Jan 2026</p>
+                            </div>
+                            <ul>
+                                <li>Retained after practicum project for knowledge transfer, advising new members, and product/technical input on future development</li>
+                                <li>Evaluated GenAI, API, and agent-based approaches to automate billing analysis and improve product recommendations</li>
+                                <li>Advised on backend architecture and workflow design for multi-agent application deployed on DigitalOcean’s cloud platform</li>
+                            </ul>
+                        </div>
+                        <div class="role-block">
+                            <div class="role-line">
+                                <p class="role">Data Engineer Intern</p>
+                                <p class="when">Jan 2025 – June 2025</p>
+                            </div>
+                            <ul>
+                                <li>Delivered a deployable full-stack practicum project with DigitalOcean implementing billing information for competitor pricing models</li>
+                                <li>Designed and implemented an embedded mapping database using legacy data creating agent enabled databases for internal/external use</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card job" data-track="analytics">
+                        <header class="job-head">
+                            <div>
+                                <h3>SCU Leavey School of Business</h3>
+                                <p class="role">Business Research Analyst</p>
+                            </div>
+                            <p class="when">Santa Clara, CA<br>Nov 2024 – Feb 2025</p>
+                        </header>
+                        <ul>
+                            <li>Assisted Professor Wilson Lin with research exploring relationships between explicit and implicit age and how collectivist and individualist cultural factors impact health outcomes</li>
+                            <li>Used R, SQL, and Python to collect, clean, and analyze research datasets in support of academic research papers</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </section>
+
+            <aside class="aside" aria-labelledby="featured-heading">
+                <div class="aside-head">
+                    <h2 class="section-title" id="featured-heading" data-label="Featured Projects">Featured Projects</h2>
+                    <a class="text-link" href="#all-projects">View all projects →</a>
+                </div>
+                <div class="stack">
+                    <article class="card project" data-track="analytics">
+                        <h3>Market Intelligence Agent</h3>
+                        <p class="dated">Sep 2026</p>
+                        <p>Built personal market intelligence platform that aggregates watchlists, market, and company data into structured analytics.</p>
+                        <ul class="chips">
+                            <li>Python</li>
+                            <li>LLMs</li>
+                            <li>dbt</li>
+                            <li>Airflow</li>
+                        </ul>
+                    </article>
+                    <article class="card project" data-track="product">
+                        <h3>PathGraph</h3>
+                        <p class="dated">June 2026</p>
+                        <p>Building a local-first knowledge graph platform combining file structure, semantic extraction, embeddings, and graph relationships for retrieval.</p>
+                        <ul class="chips">
+                            <li>Python</li>
+                            <li>FastAPI</li>
+                            <li>Neo4j</li>
+                            <li>React</li>
+                        </ul>
+                    </article>
+                    <article class="card project" data-track="analytics">
+                        <h3>AirBnB Market Analysis</h3>
+                        <p class="dated">June 2025</p>
+                        <p>Analyzed public Airbnb host and listing data to identify patterns in supply-side performance and marketplace behavior.</p>
+                        <ul class="chips">
+                            <li>Python</li>
+                            <li>pandas</li>
+                            <li>R</li>
+                            <li>Machine Learning</li>
+                        </ul>
+                    </article>
+                </div>
+            </aside>
+        </div>
+
+        <section class="wrap all" id="all-projects" aria-labelledby="all-heading">
+            <h2 class="section-title" id="all-heading" data-label="All Projects">All Projects</h2>
+            <div class="project-grid">
+                <article class="card project" data-track="analytics">
+                    <h3>Market Intelligence Agent</h3>
+                    <p class="dated">Sep 2026 · Python, APIs, Data Pipelines, LLMs, Wiki-Layers, Agents, dbt, Airflow, SQL</p>
+                    <ul>
+                        <li>Built personal market intelligence platform that aggregates watchlists, market, and company data into structured analytics</li>
+                        <li>Used a wiki-layer architecture to generate portfolio level insights, company summaries, and investment research decisions</li>
+                    </ul>
+                </article>
+                <article class="card project" data-track="product">
+                    <h3>PathGraph</h3>
+                    <p class="dated">June 2026 · Python, FastAPI, PostgreSQL, Neo4j, Airflow, Docker, React/Next.js</p>
+                    <ul>
+                        <li>Building a local-first knowledge graph platform combining file structure, semantic extraction, embeddings, and graph relationships for retrieval</li>
+                        <li>Developing ingestion and orchestration pipelines with REST endpoints, validation, graph traversal, and retrieval evaluation</li>
+                    </ul>
+                </article>
+                <article class="card project" data-track="analytics">
+                    <h3>AirBnB Market Analysis</h3>
+                    <p class="dated">June 2025 · Python, pandas, R, Statistical Analysis, Machine Learning, PowerPoint</p>
+                    <ul>
+                        <li>Analyzed public Airbnb host and listing data to identify patterns in supply-side performance and marketplace behavior</li>
+                        <li>Utilized ML models to create predictions as well as visualizations to create a story presented via PowerPoint</li>
+                    </ul>
+                </article>
+                <article class="card project" data-track="product">
+                    <h3>Context-Aware AI Retrieval-Augmented Generation</h3>
+                    <p class="dated">Python, Hugging Face, Pinecone, LangChain, Machine Learning</p>
+                    <ul>
+                        <li>Developed RAG workflow using LangChain and Pinecone for contextual document retrieval</li>
+                        <li>Processed unstructured text data into vector embeddings using Hugging Face transformers for efficient query-based search</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/ec49ca/BasicRagEx" target="_blank" rel="noopener">GitHub: BasicRagEx →</a>
+                </article>
+                <article class="card project" data-track="analytics">
+                    <h3>LLM Image Processor for Bills</h3>
+                    <p class="dated">Python, OCR, RAG, Pinecone, LangChain</p>
+                    <ul>
+                        <li>Integrated OCR tools to convert PDF images of bills to raw text for storage and future queries</li>
+                        <li>Set up complete pathways to source billing images and prepare LLM-ready prompts for bill comparison using RAG</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/ec49ca/LLMImageProcessor" target="_blank" rel="noopener">GitHub: LLMImageProcessor →</a>
+                </article>
+                <article class="card project" data-track="analytics">
+                    <h3>Airline Plane ML Prediction Models</h3>
+                    <p class="dated">Python, Pandas, Scikit-learn, Machine Learning</p>
+                    <ul>
+                        <li>Sourced public airline database to create research hypothesis on factors impacting flight cancellations</li>
+                        <li>Utilized multiple ML models for flight cancellation predictions with performance tuning and optimization</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/ec49ca/PlaneCancellationProject" target="_blank" rel="noopener">GitHub: PlaneCancellationProject →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="wrap all" id="all-experience" aria-labelledby="experience-heading">
+            <h2 class="section-title" id="experience-heading" data-label="All Experience">All Experience</h2>
+            <div class="jobs">
+                <article class="card job" data-track="product">
+                    <header class="job-head">
+                        <div>
+                            <h3>Samvid.ai</h3>
+                            <p class="role">Product Engineer (Founding Team)</p>
+                        </div>
+                        <p class="when">Santa Clara, CA<br>Feb 2025 – Present</p>
+                    </header>
+                    <ul>
+                        <li>Developed hybrid Knowledge Graph and data integrations for contract comparisons, relationship analysis, and semantic reasoning across 1,000+ contracts per month</li>
+                        <li>Built end-to-end contract intelligence workflows used by 3 enterprise clients with $100M+ ARR, translating customer requirements into product features and analytical outputs</li>
+                        <li>Created data pipelines to scale contract intelligence, including clause repositories, contract breakdowns, validation workflows, and integration with existing RAG architecture</li>
+                        <li>Built MCP-based agent infrastructure and scalable semantic-layer workflows supporting enterprise contract use cases and “Safe AI” solutions used by thousands of students across 7 colleges</li>
+                    </ul>
+                </article>
+
+                <article class="card job" data-track="analytics">
+                    <header class="job-head">
+                        <div>
+                            <h3>DigitalOcean</h3>
+                        </div>
+                        <p class="when">Santa Clara, CA</p>
+                    </header>
+                    <div class="role-block">
+                        <div class="role-line">
+                            <p class="role">Technical Project Advisor (Data Analysis)</p>
+                            <p class="when">June 2025 – Jan 2026</p>
+                        </div>
+                        <ul>
+                            <li>Retained after practicum project for knowledge transfer, advising new members, and product/technical input on future development</li>
+                            <li>Evaluated GenAI, API, and agent-based approaches to automate billing analysis and improve product recommendations</li>
+                            <li>Advised on backend architecture and workflow design for multi-agent application deployed on DigitalOcean’s cloud platform</li>
+                        </ul>
+                    </div>
+                    <div class="role-block">
+                        <div class="role-line">
+                            <p class="role">Data Engineer Intern</p>
+                            <p class="when">Jan 2025 – June 2025</p>
+                        </div>
+                        <ul>
+                            <li>Delivered a deployable full-stack practicum project with DigitalOcean implementing billing information for competitor pricing models</li>
+                            <li>Designed and implemented an embedded mapping database using legacy data creating agent enabled databases for internal/external use</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="card job" data-track="analytics">
+                    <header class="job-head">
+                        <div>
+                            <h3>SCU Leavey School of Business</h3>
+                            <p class="role">Business Research Analyst</p>
+                        </div>
+                        <p class="when">Santa Clara, CA<br>Nov 2024 – Feb 2025</p>
+                    </header>
+                    <ul>
+                        <li>Assisted Professor Wilson Lin with research exploring relationships between explicit and implicit age and how collectivist and individualist cultural factors impact health outcomes</li>
+                        <li>Used R, SQL, and Python to collect, clean, and analyze research datasets in support of academic research papers</li>
+                    </ul>
+                </article>
+
+                <article class="card job">
+                    <header class="job-head">
+                        <div>
+                            <h3>RSM US LLP</h3>
+                            <p class="role">Consultant Process Risk Intern</p>
+                        </div>
+                        <p class="when">San Francisco, CA<br>June 2023 – Aug 2023</p>
+                    </header>
+                    <ul>
+                        <li>Coordinated with the Executive VP and CFOs of recently public quantum computing company to implement SOX 404A compliance through walkthroughs and presentations</li>
+                        <li>Developed Excel tools for 3 multibillion-dollar companies’ financial SOX compliance (404A and 404B standards)</li>
+                        <li>Oriented physical Excel data and source materials to meet compliance requirements</li>
+                    </ul>
+                </article>
+
+                <article class="card job">
+                    <header class="job-head">
+                        <div>
+                            <h3>Ponddy Education Inc.</h3>
+                        </div>
+                        <p class="when">San Jose, California<br>On-site</p>
+                    </header>
+                    <div class="role-block">
+                        <div class="role-line">
+                            <p class="role">Summer Sales Business Development Intern</p>
+                            <p class="when">Jun 2021 – Aug 2022</p>
+                        </div>
+                        <p class="role-note">Internship</p>
+                    </div>
+                    <div class="role-block">
+                        <div class="role-line">
+                            <p class="role">Summer Sales Consultant</p>
+                            <p class="when">Jun 2021 – Aug 2021</p>
+                        </div>
+                        <p class="role-note">Contract</p>
+                    </div>
+                </article>
+
+                <article class="card job" data-track="analytics">
+                    <header class="job-head">
+                        <div>
+                            <h3>Loyola Marymount University</h3>
+                            <p class="role">RAINS (Research Assistant)</p>
+                        </div>
+                        <p class="when">Los Angeles, California<br>Sep 2020 – Feb 2021</p>
+                    </header>
+                    <p class="role-note">College of Business Administration · Internship · Remote</p>
+                </article>
+
+                <article class="card job">
+                    <header class="job-head">
+                        <div>
+                            <h3>University of California, San Francisco</h3>
+                        </div>
+                        <p class="when">San Francisco Bay Area</p>
+                    </header>
+                    <div class="role-block">
+                        <div class="role-line">
+                            <p class="role">Hospital Research Summer Intern</p>
+                            <p class="when">Jun 2017 – Jul 2018</p>
+                        </div>
+                    </div>
+                    <div class="role-block">
+                        <div class="role-line">
+                            <p class="role">Biotech Research Intern</p>
+                            <p class="when">Jun 2017 – Jul 2018</p>
+                        </div>
+                        <p class="role-note">On-site</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+    <script>
+        (function () {
+            const labels = { analytics: "Analytics", product: "Product Engineering" };
+            let current = "";
+
+            function apply(track) {
+                current = track;
+                document.querySelectorAll(".card").forEach(function (card) {
+                    const tags = (card.dataset.track || "").split(/\s+/).filter(Boolean);
+                    card.hidden = Boolean(track) && tags.indexOf(track) === -1;
+                });
+                document.querySelectorAll("[data-label]").forEach(function (heading) {
+                    heading.textContent = heading.dataset.label + (track ? " (" + labels[track] + ")" : "");
+                });
+                document.querySelectorAll("[data-filter]").forEach(function (el) {
+                    const on = el.dataset.filter === (track || "all");
+                    if (el.closest(".nav-links")) {
+                        if (on) el.setAttribute("aria-current", "page");
+                        else el.removeAttribute("aria-current");
+                    }
+                    el.classList.toggle("is-on", on && el.classList.contains("btn"));
+                });
+            }
+
+            document.addEventListener("click", function (event) {
+                const trigger = event.target.closest("[data-filter]");
+                if (!trigger) return;
+                event.preventDefault();
+                const next = trigger.dataset.filter === "all" ? "" : trigger.dataset.filter;
+                apply(next === current && next !== "" ? "" : next);
+                document.getElementById("top").scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        })();
+    </script>
 </body>
 </html>
-
